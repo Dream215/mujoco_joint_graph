@@ -1,0 +1,25 @@
+<mujoco model="five_cad_joint_modules">
+    <compiler angle="degree" meshdir="meshes"/>
+    <option timestep="0.002" integrator="implicitfast"/>
+    <statistic center="0 0 0.004" extent="0.052"/>
+
+    <default>
+        <joint type="hinge" limited="true" armature="5e-8"/>
+        <default class="cad_part">
+            <geom type="mesh" contype="0" conaffinity="0" density="1200"/>
+        </default>
+        <position kp="0.00004" kv="0.000003" inheritrange="1"/>
+    </default>
+
+    <asset>
+        <material name="fixed" rgba="0.52 0.58 0.66 1"/>
+        <material name="pin" rgba="0.92 0.74 0.38 1"/>
+        <material name="rotor" rgba="0.24 0.67 0.88 1"/>
+    </asset>
+
+    <worldbody>
+        <light pos="0.025 -0.030 0.070" dir="-0.25 0.30 -1"/>
+        <geom name="floor" type="plane" pos="0 0 -0.00002" size="0.12 0.12 0.002" rgba="0.12 0.16 0.22 1"/>
+    </worldbody>
+    <include file="mechanism.xml"/>
+</mujoco>

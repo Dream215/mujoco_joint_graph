@@ -1,0 +1,10 @@
+{
+  "nodes": [
+    {"name": "J1.1", "actuator": "servo_J1.1"},
+    {"name": "J1.2", "actuator": "servo_J1.2"},
+    {"name": "J1.2.swing", "actuator": "servo_J1.2.swing"},
+    {"name": "J2", "actuator": "servo_J2"},
+    {"name": "J3.1", "actuator": "servo_J3.1"}
+  ],
+  "edges": [["J1.2", "J1.2.swing"]]
+}

@@ -1,0 +1,74 @@
+<mujocoinclude>
+    <!-- SolidWorks tessellations use meters and each mesh's original local coordinates. -->
+    <asset>
+        <mesh name="j1_1_base" file="j1_1_base.stl" inertia="exact"/>
+        <mesh name="j1_1_shaft" file="j1_1_shaft.stl" inertia="exact"/>
+        <mesh name="j1_2_base" file="j1_2_base.stl" inertia="exact"/>
+        <mesh name="j1_2_pin" file="j1_2_pin.stl" inertia="exact"/>
+        <mesh name="j1_2_arm" file="j1_2_arm.stl" inertia="exact"/>
+        <mesh name="j2_base" file="j2_base.stl" inertia="exact"/>
+        <mesh name="j2_pin" file="j2_pin.stl" inertia="exact"/>
+        <mesh name="j2_arm" file="j2_arm.stl" inertia="exact"/>
+        <mesh name="j3_1_base" file="j3_1_base.stl" inertia="exact"/>
+        <mesh name="j3_1_pin" file="j3_1_pin.stl" inertia="exact"/>
+        <mesh name="j3_1_arm" file="j3_1_arm.stl" inertia="exact"/>
+        <mesh name="s_block" file="s_rotor.stl" inertia="exact"/>
+    </asset>
+
+    <worldbody>
+        <!-- Split the original mesh at its shoulder so the base can turn under the fixed shaft. -->
+        <body name="mount_J1.1" pos="-0.023 -0.012 0">
+            <geom name="J1.1_shaft" class="cad_part" mesh="j1_1_shaft" material="rotor"/>
+            <body name="base_J1.1" gravcomp="1">
+                <joint name="J1.1" axis="0 0 1" range="-180 180"/>
+                <geom name="J1.1_base" class="cad_part" mesh="j1_1_base" material="rotor"/>
+            </body>
+        </body>
+
+        <!-- The base turns around world +Z. The CAD arm hinge is local X. -->
+        <body name="base_J1.2" pos="0 -0.012 0.002" quat="0 1 0 0" gravcomp="1">
+            <joint name="J1.2" axis="0 0 -1" range="0 360"/>
+            <geom name="J1.2_base" class="cad_part" mesh="j1_2_base" material="rotor"/>
+            <geom class="cad_part" mesh="j1_2_pin" pos="-0.0015 0 0"
+                  quat="0.373387993016 0.600484310096 0.373387993016 0.600484310096" material="pin"/>
+            <body name="swing_J1.2" gravcomp="1">
+                <joint name="J1.2.swing" axis="1 0 0" range="-54 54"/>
+                <geom class="cad_part" mesh="j1_2_arm" quat="0 0.707106781187 0.707106781187 0" material="rotor"/>
+            </body>
+        </body>
+
+        <!-- J2: the hinge mate is Z, at the midplane of the pin. -->
+        <body name="mount_J2" pos="-0.015 0.010 0">
+            <geom class="cad_part" mesh="j2_base" pos="0 0 0.0015"
+                  quat="0.707106781187 0.707106781187 0 0" material="fixed"/>
+            <geom class="cad_part" mesh="j2_pin" material="pin"/>
+            <body name="swing_J2" pos="0 0 0.0015" gravcomp="1">
+                <joint name="J2" axis="0 0 1" range="-45 45"/>
+                <geom class="cad_part" mesh="j2_arm" quat="0 0 0.707106781187 0.707106781187" material="rotor"/>
+            </body>
+        </body>
+
+        <!-- J3.1: assembly Y is installed vertically. Its right-angle subassembly is rigid. -->
+        <body name="mount_J3.1" pos="0.012 0.010 0" xyaxes="1 0 0 0 0 1">
+            <geom class="cad_part" mesh="j3_1_base" quat="0.707106781187 -0.707106781187 0 0" material="fixed"/>
+            <body name="yaw_J3.1" pos="0 0.008 0" gravcomp="1">
+                <joint name="J3.1" axis="0 1 0" range="-180 180"/>
+                <geom class="cad_part" mesh="j3_1_pin" quat="0.707106781187 -0.707106781187 0 0" material="pin"/>
+                <geom class="cad_part" mesh="j3_1_arm" pos="0 0.0015 0"
+                      quat="0.707106781187 0 0.707106781187 0" material="rotor"/>
+            </body>
+        </body>
+
+        <body name="block_S" pos="0.023 -0.012 0">
+            <geom name="S_block" class="cad_part" mesh="s_block" material="rotor"/>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <position name="servo_J1.1" joint="J1.1"/>
+        <position name="servo_J1.2" joint="J1.2"/>
+        <position name="servo_J1.2.swing" joint="J1.2.swing"/>
+        <position name="servo_J2" joint="J2"/>
+        <position name="servo_J3.1" joint="J3.1"/>
+    </actuator>
+</mujocoinclude>
