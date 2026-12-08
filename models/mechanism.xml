@@ -41,19 +41,24 @@
         <body name="mount_J2" pos="-0.015 0.010 0">
             <geom class="cad_part" mesh="j2_base" pos="0 0 0.0015"
                   quat="0.707106781187 0.707106781187 0 0" material="fixed"/>
-            <geom class="cad_part" mesh="j2_pin" material="pin"/>
+            <!-- Ignore the designed pin/arm fit while retaining external contact. -->
+            <geom class="cad_part" mesh="j2_pin" material="pin" contype="2" conaffinity="5"/>
             <body name="swing_J2" pos="0 0 0.0015" gravcomp="1">
                 <joint name="J2" axis="0 0 1" range="-45 45"/>
-                <geom class="cad_part" mesh="j2_arm" quat="0 0 0.707106781187 0.707106781187" material="rotor"/>
+                <geom class="cad_part" mesh="j2_arm" quat="0 0 0.707106781187 0.707106781187" material="rotor"
+                      contype="2" conaffinity="5"/>
             </body>
         </body>
 
         <!-- J3.1: assembly Y is installed vertically. Its right-angle subassembly is rigid. -->
         <body name="mount_J3.1" pos="0.012 0.010 0" xyaxes="1 0 0 0 0 1">
-            <geom class="cad_part" mesh="j3_1_base" quat="0.707106781187 -0.707106781187 0 0" material="fixed"/>
+            <!-- Ignore the designed base/pin fit while retaining external contact. -->
+            <geom class="cad_part" mesh="j3_1_base" quat="0.707106781187 -0.707106781187 0 0" material="fixed"
+                  contype="4" conaffinity="3"/>
             <body name="yaw_J3.1" pos="0 0.008 0" gravcomp="1">
                 <joint name="J3.1" axis="0 1 0" range="-180 180"/>
-                <geom class="cad_part" mesh="j3_1_pin" quat="0.707106781187 -0.707106781187 0 0" material="pin"/>
+                <geom class="cad_part" mesh="j3_1_pin" quat="0.707106781187 -0.707106781187 0 0" material="pin"
+                      contype="4" conaffinity="3"/>
                 <geom class="cad_part" mesh="j3_1_arm" pos="0 0.0015 0"
                       quat="0.707106781187 0 0.707106781187 0" material="rotor"/>
             </body>

@@ -1,12 +1,15 @@
 <mujoco model="five_cad_joint_modules">
     <compiler angle="degree" meshdir="meshes"/>
-    <option timestep="0.002" integrator="implicitfast"/>
+    <option timestep="0.002" integrator="implicitfast">
+        <!-- Live resizing can change the number of convex hull polygons. -->
+        <flag multiccd="disable"/>
+    </option>
     <statistic center="0 0 0.004" extent="0.052"/>
 
     <default>
         <joint type="hinge" limited="true" armature="5e-8"/>
         <default class="cad_part">
-            <geom type="mesh" contype="0" conaffinity="0" density="1200"/>
+            <geom type="mesh" density="1200"/>
         </default>
         <position kp="0.00004" kv="0.000003" inheritrange="1"/>
     </default>
